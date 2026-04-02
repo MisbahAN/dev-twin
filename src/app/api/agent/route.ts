@@ -11,18 +11,21 @@ interface RequestBody {
   question: string;
   targetUserId: string;
   askingUserId: string;
+  previousContext?: { question: string; answer: string } | null;
+  parentInteractionId?: string | null;
 }
 
 export async function POST(req: Request): Promise<NextResponse> {
   try {
-    const { question, targetUserId, askingUserId }: RequestBody =
-      await req.json();
+    const {
+      question, targetUserId, askingUserId,
+      previousContext = null, parentInteractionId = null,
+    }: RequestBody = await req.json();
 
     const [profileSnap, userSnap] = await Promise.all([
       getDoc(doc(db, COLLECTIONS.DEVELOPER_PROFILES, targetUserId)),
       getDoc(doc(db, COLLECTIONS.USERS, targetUserId)),
     ]);
-
     if (!profileSnap.exists() || !userSnap.exists()) {
       return NextResponse.json({ error: "Profile not found" }, { status: 404 });
     }
@@ -35,13 +38,17 @@ export async function POST(req: Request): Promise<NextResponse> {
       model: "claude-sonnet-4-20250514",
       max_tokens: 1024,
       system: systemPrompt,
-      messages: [{ role: "user", content: question }],
+      messages: [
+        ...(previousContext ? [
+          { role: "user" as const, content: previousContext.question },
+          { role: "assistant" as const, content: previousContext.answer },
+        ] : []),
+        { role: "user" as const, content: question },
+      ],
     });
 
     const firstBlock = msg.content[0];
     const rawText = firstBlock?.type === "text" ? firstBlock.text : "";
-
-    // LLM may wrap JSON in markdown fences — strip them first
     const jsonMatch = rawText.match(/\{[\s\S]*\}/);
     if (!jsonMatch) {
       return NextResponse.json({ error: "Malformed LLM response" }, { status: 500 });
@@ -51,15 +58,12 @@ export async function POST(req: Request): Promise<NextResponse> {
       answer: string;
       confidence: number;
     };
-
     const escalated = confidence < CONFIDENCE_THRESHOLD;
+
     const id = await saveInteraction({
-      fromUser: askingUserId,
-      toProfile: targetUserId,
-      question,
-      response: answer,
-      confidence,
-      escalated,
+      fromUser: askingUserId, toProfile: targetUserId,
+      question, response: answer, confidence, escalated,
+      parentInteractionId,
     });
 
     return NextResponse.json({ response: answer, confidence, escalated, id });
