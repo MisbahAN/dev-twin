@@ -28,16 +28,18 @@ export default function LoginPage(): React.JSX.Element {
   }
 
   return (
-    <main className="flex min-h-screen items-center justify-center bg-gradient-to-br from-orange-50 via-white to-amber-50">
-      <div className="w-full max-w-sm px-4">
+    <main className="relative flex min-h-screen items-center justify-center bg-gradient-to-br from-orange-50 via-amber-50/25 to-rose-50">
+      <div className="pointer-events-none absolute -left-20 -top-20 h-72 w-72 rounded-full bg-orange-200/30 blur-3xl" />
+      <div className="pointer-events-none absolute bottom-0 right-0 h-72 w-72 rounded-full bg-amber-200/20 blur-3xl" />
+      <div className="pointer-events-none absolute right-20 top-1/3 h-72 w-72 rounded-full bg-rose-200/20 blur-3xl" />
+      <div className="relative z-10 w-full max-w-sm px-4">
         <div className="mb-8 text-center">
-          <div className="mb-3 flex justify-center">
-            <span className="block h-1.5 w-10 rounded-full bg-orange-500" />
-          </div>
-          <h1 className="font-serif text-4xl font-bold text-gray-900">dev-twin</h1>
+          <h1 className="bg-gradient-to-r from-orange-600 to-amber-600 bg-clip-text font-serif text-5xl font-bold text-transparent">
+            dev-twin
+          </h1>
           <p className="mt-2 text-sm text-gray-500">AI-powered developer digital twins</p>
         </div>
-        <div className="rounded-2xl border border-white/20 bg-white/70 p-8 shadow-lg backdrop-blur-md">
+        <div className="rounded-3xl border border-white/40 bg-white/40 p-10 shadow-[0_8px_32px_rgba(0,0,0,0.08)] backdrop-blur-2xl">
           <form onSubmit={handleSubmit} className="space-y-4">
             <div>
               <label htmlFor="email" className="mb-1 block text-sm font-medium text-gray-700">Email</label>
@@ -45,7 +47,7 @@ export default function LoginPage(): React.JSX.Element {
                 <Mail className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-gray-400" />
                 <input id="email" type="email" required value={email}
                   onChange={(e) => setEmail(e.target.value)}
-                  className="w-full rounded-xl border border-gray-200 py-2 pl-10 pr-3 text-sm focus:border-orange-400 focus:outline-none focus:ring-2 focus:ring-orange-200"
+                  className="w-full rounded-xl border border-gray-200 bg-white/90 py-2 pl-10 pr-3 text-sm focus:border-orange-400 focus:outline-none focus:ring-2 focus:ring-orange-200"
                 />
               </div>
             </div>
@@ -55,13 +57,13 @@ export default function LoginPage(): React.JSX.Element {
                 <Lock className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-gray-400" />
                 <input id="password" type="password" required value={password}
                   onChange={(e) => setPassword(e.target.value)}
-                  className="w-full rounded-xl border border-gray-200 py-2 pl-10 pr-3 text-sm focus:border-orange-400 focus:outline-none focus:ring-2 focus:ring-orange-200"
+                  className="w-full rounded-xl border border-gray-200 bg-white/90 py-2 pl-10 pr-3 text-sm focus:border-orange-400 focus:outline-none focus:ring-2 focus:ring-orange-200"
                 />
               </div>
             </div>
             {error && <p className="text-sm text-red-600">{error}</p>}
             <button type="submit" disabled={pending}
-              className="w-full rounded-xl bg-orange-500 px-4 py-2.5 text-sm font-medium text-white shadow-md transition-all duration-200 hover:bg-orange-600 hover:shadow-xl disabled:opacity-50"
+              className="w-full rounded-xl bg-gradient-to-r from-orange-500 to-amber-500 px-4 py-2.5 text-sm font-medium text-white shadow-md transition-all duration-200 hover:from-orange-600 hover:to-amber-600 hover:shadow-lg disabled:opacity-50"
             >
               {pending ? "Signing in…" : "Sign in"}
             </button>
