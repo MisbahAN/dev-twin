@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, type FormEvent } from "react";
+import { useState, useEffect, type FormEvent } from "react";
 import { AgentResponseCard } from "./agent-response-card";
 import { EscalationBanner } from "./escalation-banner";
 import type { AgentResponse, User } from "@/types";
@@ -16,6 +16,8 @@ export function AskAgent({ members, currentUid }: Props): React.JSX.Element {
   const [result, setResult] = useState<AgentResponse | null>(null);
   const [pending, setPending] = useState(false);
   const [error, setError] = useState<string | null>(null);
+
+  useEffect(() => { setTargetUid(members[0]?.uid ?? ""); }, [members]);
 
   const targetName =
     members.find((m) => m.uid === targetUid)?.displayName ?? "the developer";

@@ -20,6 +20,8 @@ export function useTeamMembers(currentUid: string): TeamMembersState {
   });
 
   useEffect(() => {
+    if (!currentUid) return;
+
     async function fetch(): Promise<void> {
       try {
         const snap = await getDocs(collection(db, COLLECTIONS.USERS));
