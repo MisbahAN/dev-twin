@@ -37,18 +37,18 @@ export function ProfileViewer({
         <div className="h-1 w-full rounded-full bg-gradient-to-r from-orange-400 to-amber-400" />
         <div className="flex-1 p-6">
           <div className="mb-6 flex items-center justify-between">
-            <h2 className="font-serif text-xl font-bold text-gray-800">{displayName}</h2>
+            <h2 className="font-serif text-xl font-bold text-stone-800">{displayName}</h2>
             <button
               onClick={onClose}
-              className="flex h-8 w-8 items-center justify-center rounded-full border border-white/40 text-gray-500 transition-all duration-200 hover:bg-white/40"
+              className="flex h-8 w-8 items-center justify-center rounded-full border border-white/40 text-stone-500 transition-all duration-150 ease-out-quart hover:bg-white/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-300"
               aria-label="Close"
             >
               <X className="h-4 w-4" />
             </button>
           </div>
-          {loading && <p className="text-sm text-gray-400">Loading…</p>}
+          {loading && <p className="text-sm text-stone-400">Loading…</p>}
           {!loading && !profile && (
-            <p className="text-sm text-gray-400">No profile data found.</p>
+            <p className="text-sm text-stone-400">No profile data found.</p>
           )}
           {profile && <ProfileContent profile={profile} />}
         </div>

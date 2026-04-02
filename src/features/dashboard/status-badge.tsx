@@ -5,7 +5,7 @@ interface Props {
 }
 
 const STATUS_STYLES: Record<InteractionStatus, string> = {
-  resolved: "bg-green-100 text-green-700",
+  resolved: "bg-green-100 text-green-800",
   escalated: "bg-amber-100 text-amber-700",
   overridden: "bg-blue-100 text-blue-700",
 };

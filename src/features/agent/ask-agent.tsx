@@ -70,7 +70,7 @@ export function AskAgent({ members, currentUid, externalTargetUid }: Props): Rea
       {result && <AgentResponseCard result={result} />}
       {result && (
         <button type="button" onClick={handleFollowUp}
-          className="flex items-center gap-1 text-sm font-medium text-orange-600 hover:text-orange-700">
+          className="flex items-center gap-1 text-sm font-medium text-orange-600 transition-colors duration-150 hover:text-orange-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-300">
           <CornerDownLeft className="h-4 w-4" /> Follow up
         </button>
       )}

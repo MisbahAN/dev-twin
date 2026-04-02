@@ -1,7 +1,7 @@
 export function DashboardFooter(): React.JSX.Element {
   return (
     <footer className="mt-16 pb-8 text-center">
-      <p className="text-xs text-gray-400">
+      <p className="text-xs text-stone-400">
         Built by{" "}
         <a
           href="https://misbahan.com"
