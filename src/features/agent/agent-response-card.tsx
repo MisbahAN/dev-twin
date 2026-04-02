@@ -1,4 +1,5 @@
 import { ConfidenceBadge } from "./confidence-badge";
+import { MarkdownContent } from "@/components/ui/markdown-content";
 import type { AgentResponse } from "@/types";
 
 interface Props {
@@ -17,7 +18,7 @@ export function AgentResponseCard({ result }: Props): React.JSX.Element {
           </span>
         )}
       </div>
-      <p className="text-sm leading-relaxed text-gray-800">{result.response}</p>
+      <MarkdownContent content={result.response} />
     </div>
   );
 }

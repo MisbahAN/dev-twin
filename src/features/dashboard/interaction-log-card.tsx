@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { ConfidenceBadge } from "@/features/agent/confidence-badge";
+import { MarkdownContent } from "@/components/ui/markdown-content";
 import { formatRelativeTime } from "@/lib/format-time";
 import type { Interaction } from "@/types";
 
@@ -42,11 +43,9 @@ export function InteractionLogCard({
       <p className="line-clamp-2 text-sm font-medium text-gray-900">
         {interaction.question}
       </p>
-      <p
-        className={`text-sm leading-relaxed text-gray-600 ${expanded ? "" : "line-clamp-3"}`}
-      >
-        {interaction.response}
-      </p>
+      <div className={expanded ? "" : "line-clamp-3"}>
+        <MarkdownContent content={interaction.response} />
+      </div>
       <button
         onClick={() => setExpanded((v) => !v)}
         className="text-xs text-gray-400 hover:text-gray-700"
