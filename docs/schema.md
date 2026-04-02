@@ -53,8 +53,9 @@ Stores every agent-to-agent interaction. Both intern and senior dev dashboards r
 | response      | `string`                                          | Agent's generated answer                      |
 | confidence    | `number`                                          | 0-1 score from LLM                            |
 | escalated     | `boolean`                                         | `true` if confidence below threshold          |
-| humanOverride | `string \| null`                                  | Senior dev's corrected answer, if overridden  |
-| status        | `"resolved"` \| `"escalated"` \| `"overridden"`  | Current state of the interaction              |
+| humanOverride        | `string \| null`                                  | Senior dev's corrected answer, if overridden  |
+| parentInteractionId  | `string \| null`                                  | References original interaction doc ID for follow-ups, default null |
+| status               | `"resolved"` \| `"escalated"` \| `"overridden"`  | Current state of the interaction              |
 | createdAt     | `timestamp`                                       | When the question was asked                   |
 
 ---

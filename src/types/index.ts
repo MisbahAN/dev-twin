@@ -34,6 +34,7 @@ export interface Interaction {
   confidence: number;
   escalated: boolean;
   humanOverride: string | null;
+  parentInteractionId: string | null;
   status: InteractionStatus;
   createdAt: Timestamp;
 }
@@ -42,4 +43,5 @@ export interface AgentResponse {
   response: string;
   confidence: number;
   escalated: boolean;
+  id: string;
 }

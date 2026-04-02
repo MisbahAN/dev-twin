@@ -10,6 +10,7 @@ interface SaveParams {
   response: string;
   confidence: number;
   escalated: boolean;
+  parentInteractionId: string | null;
 }
 
 export async function saveInteraction(params: SaveParams): Promise<string> {
@@ -22,6 +23,7 @@ export async function saveInteraction(params: SaveParams): Promise<string> {
     confidence: params.confidence,
     escalated: params.escalated,
     humanOverride: null,
+    parentInteractionId: params.parentInteractionId,
     status,
     createdAt: Timestamp.now(),
   });
