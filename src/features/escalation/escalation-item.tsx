@@ -38,7 +38,7 @@ export function EscalationItem({ interaction }: Props): React.JSX.Element {
           <div className="flex gap-2">
             <button onClick={() => run(() => overrideEscalation(interaction.id, overrideText.trim()))}
               disabled={pending || !overrideText.trim()}
-              className="flex items-center gap-1.5 rounded-xl bg-green-500/90 px-3 py-1.5 text-sm text-white transition-all duration-200 hover:bg-green-600 disabled:opacity-50"
+              className="flex items-center gap-1.5 rounded-xl bg-green-500/90 px-3 py-1.5 text-sm text-white transition-all duration-150 ease-out-quart hover:bg-green-600 disabled:opacity-50"
             >
               <Check className="h-3.5 w-3.5" />{pending ? "Saving…" : "Save"}
             </button>
@@ -50,12 +50,12 @@ export function EscalationItem({ interaction }: Props): React.JSX.Element {
       ) : (
         <div className="flex gap-2">
           <button onClick={() => run(() => approveEscalation(interaction.id))} disabled={pending}
-            className="flex items-center gap-1.5 rounded-xl bg-green-500/90 px-3 py-1.5 text-sm text-white transition-all duration-200 hover:bg-green-600 disabled:opacity-50"
+            className="flex items-center gap-1.5 rounded-xl bg-green-500/90 px-3 py-1.5 text-sm text-white transition-all duration-150 ease-out-quart hover:bg-green-600 disabled:opacity-50"
           >
             <Check className="h-3.5 w-3.5" />{pending ? "Saving…" : "Approve"}
           </button>
           <button onClick={() => setOverrideMode(true)}
-            className="flex items-center gap-1.5 rounded-xl border border-blue-200 bg-white/60 px-3 py-1.5 text-sm text-blue-600 transition-all duration-200 hover:bg-blue-50"
+            className="flex items-center gap-1.5 rounded-xl border border-blue-200 bg-white/60 px-3 py-1.5 text-sm text-blue-600 transition-all duration-150 ease-out-quart hover:bg-blue-50"
           >
             <Pencil className="h-3.5 w-3.5" />Override
           </button>
