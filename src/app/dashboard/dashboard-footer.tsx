@@ -11,7 +11,15 @@ export function DashboardFooter(): React.JSX.Element {
         >
           Misbah
         </a>
-        {" "}at the CodeGen Challenge at Brilliant Harvest
+        {" "}at the CodeGen Challenge at{" "}
+        <a
+          href="https://www.brilliantpowered.com/"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="font-medium text-orange-500 transition-colors hover:text-orange-700"
+        >
+          Brilliant Harvest
+        </a>
       </p>
     </footer>
   );
