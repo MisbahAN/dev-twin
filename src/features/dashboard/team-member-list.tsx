@@ -3,6 +3,7 @@ import type { User } from "@/types";
 const roleBadgeClass: Record<string, string> = {
   intern: "bg-orange-100 text-orange-700",
   senior: "bg-purple-100 text-purple-700",
+  qa: "bg-teal-100 text-teal-700",
 };
 
 interface Props {

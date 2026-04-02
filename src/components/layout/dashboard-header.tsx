@@ -14,6 +14,7 @@ interface Props {
 const roleBadgeClass: Record<UserRole, string> = {
   intern: "bg-orange-100 text-orange-700",
   senior: "bg-purple-100 text-purple-700",
+  qa: "bg-teal-100 text-teal-700",
 };
 
 export function DashboardHeader({ displayName, role }: Props): React.JSX.Element {

@@ -1,6 +1,6 @@
 import type { Timestamp } from "firebase/firestore";
 
-export type UserRole = "intern" | "senior";
+export type UserRole = "intern" | "senior" | "qa";
 
 export interface User {
   uid: string;

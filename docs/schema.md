@@ -13,7 +13,7 @@ Stores basic user info and role. Created on first login.
 
 | Field       | Type                     | Description              |
 |-------------|--------------------------|--------------------------|
-| role        | `"intern"` \| `"senior"` | Determines dashboard view |
+| role        | `"intern"` \| `"senior"` \| `"qa"` | Determines dashboard view |
 | displayName | `string`                 | Display name in UI       |
 | email       | `string`                 | Login email              |
 | createdAt   | `timestamp`              | Account creation time    |
