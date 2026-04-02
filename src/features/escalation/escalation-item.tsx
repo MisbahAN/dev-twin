@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { Check, Pencil } from "lucide-react";
 import { ConfidenceBadge } from "@/features/agent/confidence-badge";
 import { approveEscalation, overrideEscalation } from "./escalation-actions";
 import type { Interaction } from "@/types";
@@ -22,7 +23,7 @@ export function EscalationItem({ interaction }: Props): React.JSX.Element {
   }
 
   return (
-    <div className="space-y-3 rounded-lg border border-yellow-200 bg-yellow-50 p-4">
+    <div className="space-y-3 rounded-2xl border border-yellow-200 bg-yellow-50/80 p-5 shadow-md backdrop-blur-sm">
       <div className="flex items-start justify-between gap-2">
         <p className="text-sm font-medium text-gray-900">{interaction.question}</p>
         <ConfidenceBadge confidence={interaction.confidence} />
@@ -30,43 +31,33 @@ export function EscalationItem({ interaction }: Props): React.JSX.Element {
       <p className="text-sm leading-relaxed text-gray-600">{interaction.response}</p>
       {overrideMode ? (
         <div className="space-y-2">
-          <textarea
-            value={overrideText}
-            onChange={(e) => setOverrideText(e.target.value)}
-            placeholder="Type your answer…"
-            rows={3}
-            className="w-full resize-none rounded-md border border-gray-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-gray-900"
+          <textarea value={overrideText} onChange={(e) => setOverrideText(e.target.value)}
+            placeholder="Type your answer…" rows={3}
+            className="w-full resize-none rounded-xl border border-gray-200 px-3 py-2 text-sm focus:border-orange-400 focus:outline-none focus:ring-2 focus:ring-orange-200"
           />
           <div className="flex gap-2">
-            <button
-              onClick={() => run(() => overrideEscalation(interaction.id, overrideText.trim()))}
+            <button onClick={() => run(() => overrideEscalation(interaction.id, overrideText.trim()))}
               disabled={pending || !overrideText.trim()}
-              className="rounded-md bg-gray-900 px-3 py-1.5 text-xs font-medium text-white hover:bg-gray-800 disabled:opacity-50"
+              className="flex items-center gap-1.5 rounded-xl bg-orange-500 px-3 py-1.5 text-xs font-medium text-white transition-all duration-200 hover:bg-orange-600 disabled:opacity-50"
             >
-              {pending ? "Saving…" : "Save override"}
+              <Check className="h-3.5 w-3.5" />{pending ? "Saving…" : "Save override"}
             </button>
-            <button
-              onClick={() => setOverrideMode(false)}
-              className="text-xs text-gray-500 hover:text-gray-700"
-            >
-              Cancel
-            </button>
+            <button onClick={() => setOverrideMode(false)}
+              className="text-xs text-gray-500 transition-colors hover:text-gray-700"
+            >Cancel</button>
           </div>
         </div>
       ) : (
         <div className="flex gap-2">
-          <button
-            onClick={() => run(() => approveEscalation(interaction.id))}
-            disabled={pending}
-            className="rounded-md bg-gray-900 px-3 py-1.5 text-xs font-medium text-white hover:bg-gray-800 disabled:opacity-50"
+          <button onClick={() => run(() => approveEscalation(interaction.id))} disabled={pending}
+            className="flex items-center gap-1.5 rounded-xl bg-orange-500 px-3 py-1.5 text-xs font-medium text-white transition-all duration-200 hover:bg-orange-600 disabled:opacity-50"
           >
-            {pending ? "Saving…" : "Approve"}
+            <Check className="h-3.5 w-3.5" />{pending ? "Saving…" : "Approve"}
           </button>
-          <button
-            onClick={() => setOverrideMode(true)}
-            className="rounded-md border border-gray-300 px-3 py-1.5 text-xs font-medium text-gray-700 hover:bg-gray-50"
+          <button onClick={() => setOverrideMode(true)}
+            className="flex items-center gap-1.5 rounded-xl border border-orange-300 px-3 py-1.5 text-xs font-medium text-orange-600 transition-all duration-200 hover:bg-orange-50"
           >
-            Override
+            <Pencil className="h-3.5 w-3.5" />Override
           </button>
         </div>
       )}

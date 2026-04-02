@@ -11,7 +11,7 @@ function badgeClass(confidence: number): string {
 export function ConfidenceBadge({ confidence }: Props): React.JSX.Element {
   return (
     <span
-      className={`rounded-full px-2 py-0.5 text-xs font-medium ${badgeClass(confidence)}`}
+      className={`rounded-full px-3 py-1 text-sm font-medium ${badgeClass(confidence)}`}
     >
       {Math.round(confidence * 100)}%
     </span>

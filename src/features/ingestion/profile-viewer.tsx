@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect } from "react";
+import { X } from "lucide-react";
 import { useDeveloperProfile } from "./use-developer-profile";
 import { ProfileContent } from "./profile-content";
 
@@ -28,19 +29,19 @@ export function ProfileViewer({
   return (
     <div className="fixed inset-0 z-50 flex items-start justify-end">
       <div
-        className="absolute inset-0 bg-black/30"
+        className="absolute inset-0 bg-black/40 backdrop-blur-sm"
         onClick={onClose}
         aria-hidden="true"
       />
-      <div className="relative z-10 h-full w-full max-w-md overflow-y-auto bg-white p-6 shadow-xl">
+      <div className="relative z-10 h-full w-full max-w-md overflow-y-auto bg-white/90 p-6 shadow-2xl backdrop-blur-md">
         <div className="mb-6 flex items-center justify-between">
-          <h2 className="text-lg font-semibold text-gray-900">{displayName}</h2>
+          <h2 className="font-serif text-xl font-semibold text-gray-900">{displayName}</h2>
           <button
             onClick={onClose}
-            className="text-gray-400 hover:text-gray-700"
+            className="flex h-8 w-8 items-center justify-center rounded-full border border-orange-300 text-orange-500 transition-all duration-200 hover:bg-orange-50"
             aria-label="Close"
           >
-            ✕
+            <X className="h-4 w-4" />
           </button>
         </div>
         {loading && <p className="text-sm text-gray-400">Loading…</p>}
