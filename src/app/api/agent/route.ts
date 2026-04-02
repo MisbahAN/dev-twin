@@ -41,7 +41,7 @@ export async function POST(req: Request): Promise<NextResponse> {
       messages: [
         ...(previousContext ? [
           { role: "user" as const, content: previousContext.question },
-          { role: "assistant" as const, content: previousContext.answer },
+          { role: "assistant" as const, content: JSON.stringify({ answer: previousContext.answer, confidence: 1.0 }) },
         ] : []),
         { role: "user" as const, content: question },
       ],
