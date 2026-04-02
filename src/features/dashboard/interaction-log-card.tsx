@@ -30,7 +30,7 @@ export function InteractionLogCard({ interaction, usersMap }: Props): React.JSX.
   const targetName = usersMap[interaction.toProfile] ?? "?";
 
   return (
-    <div className="space-y-3 rounded-2xl border border-white/40 bg-white/50 p-5 shadow-[0_8px_32px_rgba(0,0,0,0.06)] backdrop-blur-xl transition-all duration-200 hover:bg-white/60">
+    <div className="space-y-3 rounded-2xl border border-white/40 bg-white/50 p-5 shadow-[0_8px_32px_rgba(0,0,0,0.06)] backdrop-blur-xl transition-all duration-150 ease-out-quart hover:bg-white/60">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div className="flex items-center gap-2">
           <Avatar name={askerName} variant="from" />
