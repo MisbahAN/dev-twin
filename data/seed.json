@@ -1,0 +1,294 @@
+{
+  "users": {
+    "intern_uid_placeholder": {
+      "role": "intern",
+      "displayName": "Misbah",
+      "email": "intern@devtwin.test",
+      "createdAt": "2026-01-06T16:48:00Z"
+    },
+    "senior_uid_placeholder": {
+      "role": "senior",
+      "displayName": "Sam",
+      "email": "senior@devtwin.test",
+      "createdAt": "2026-01-06T09:30:00Z"
+    },
+    "jordan_uid_placeholder": {
+      "role": "senior",
+      "displayName": "Jordan",
+      "email": "jordan@devtwin.test",
+      "createdAt": "2026-01-06T09:00:00Z"
+    },
+    "priya_uid_placeholder": {
+      "role": "senior",
+      "displayName": "Priya",
+      "email": "priya@devtwin.test",
+      "createdAt": "2026-01-06T09:00:00Z"
+    },
+    "diego_uid_placeholder": {
+      "role": "senior",
+      "displayName": "Diego",
+      "email": "diego@devtwin.test",
+      "createdAt": "2026-01-06T09:00:00Z"
+    },
+    "noah_uid_placeholder": {
+      "role": "senior",
+      "displayName": "Noah",
+      "email": "noah@devtwin.test",
+      "createdAt": "2026-01-06T09:00:00Z"
+    },
+    "elena_uid_placeholder": {
+      "role": "senior",
+      "displayName": "Elena",
+      "email": "elena@devtwin.test",
+      "createdAt": "2026-01-06T09:00:00Z"
+    },
+    "omar_uid_placeholder": {
+      "role": "senior",
+      "displayName": "Omar",
+      "email": "omar@devtwin.test",
+      "createdAt": "2026-01-06T09:00:00Z"
+    },
+    "riley_uid_placeholder": {
+      "role": "intern",
+      "displayName": "Riley",
+      "email": "riley@devtwin.test",
+      "createdAt": "2026-01-06T09:00:00Z"
+    },
+    "mia_uid_placeholder": {
+      "role": "intern",
+      "displayName": "Mia",
+      "email": "mia@devtwin.test",
+      "createdAt": "2026-01-06T09:00:00Z"
+    },
+    "ivan_uid_placeholder": {
+      "role": "qa",
+      "displayName": "Ivan",
+      "email": "ivan@devtwin.test",
+      "createdAt": "2026-01-06T09:00:00Z"
+    },
+    "sofia_uid_placeholder": {
+      "role": "qa",
+      "displayName": "Sofia",
+      "email": "sofia@devtwin.test",
+      "createdAt": "2026-01-06T09:00:00Z"
+    },
+    "taylor_uid_placeholder": {
+      "role": "qa",
+      "displayName": "Taylor",
+      "email": "taylor@devtwin.test",
+      "createdAt": "2026-01-06T09:00:00Z"
+    }
+  },
+  "developerProfiles": {
+    "intern_uid_placeholder": {
+      "displayName": "Misbah",
+      "sources": [
+        "team-chat"
+      ],
+      "contextChunks": [
+        {
+          "id": "misbah-001",
+          "text": "Misbah's first project was adding local observability to the team's microservices, wiring each service into a shared dashboard for logs and traces during local development.",
+          "source": "chat",
+          "timestamp": "2026-01-03T10:00:00Z"
+        },
+        {
+          "id": "misbah-002",
+          "text": "While setting up local services, Misbah hit a startup race where an API crashed because the database was not ready. The fix was a single wait-for-dependency line in the service config.",
+          "source": "chat",
+          "timestamp": "2026-01-05T10:00:00Z"
+        },
+        {
+          "id": "misbah-003",
+          "text": "Misbah fixed an SSL certificate failure on macOS for the Python services by pointing the runtime at the certifi certificate bundle through an environment variable.",
+          "source": "chat",
+          "timestamp": "2026-01-07T10:00:00Z"
+        },
+        {
+          "id": "misbah-004",
+          "text": "Misbah's second project was an API refactor that replaced a reflection-based mapping library with explicit, typed mapping classes registered through a small interface.",
+          "source": "chat",
+          "timestamp": "2026-01-09T10:00:00Z"
+        },
+        {
+          "id": "misbah-005",
+          "text": "For the refactor, Misbah used two testing phases: a temporary comparison of old vs new JSON output, then permanent tests that assert every property is mapped.",
+          "source": "chat",
+          "timestamp": "2026-02-11T10:00:00Z"
+        },
+        {
+          "id": "misbah-006",
+          "text": "Misbah fixed a bug where an endpoint returned 200 with an empty list for an unknown id instead of 404, and improved the generic not-found error message.",
+          "source": "chat",
+          "timestamp": "2026-02-13T10:00:00Z"
+        },
+        {
+          "id": "misbah-007",
+          "text": "Misbah added file upload validation: size limits, MIME type checks, and allowed extensions per file type, all configurable through app settings with safe defaults.",
+          "source": "chat",
+          "timestamp": "2026-02-15T10:00:00Z"
+        },
+        {
+          "id": "misbah-008",
+          "text": "Misbah's communication style: detailed, structured messages with clear sections. Presents 2 to 3 options with tradeoffs before asking for direction and flags edge cases early.",
+          "source": "chat-style",
+          "timestamp": "2026-02-17T10:00:00Z"
+        },
+        {
+          "id": "misbah-009",
+          "text": "Current status: the API refactor is complete and passed QA, upload validation is done, and Misbah is now cleaning up compiler warnings and picking up bug tickets.",
+          "source": "chat",
+          "timestamp": "2026-03-19T10:00:00Z"
+        }
+      ],
+      "lastUpdated": "2026-04-02T00:00:00Z"
+    },
+    "senior_uid_placeholder": {
+      "displayName": "Sam",
+      "sources": [
+        "team-chat"
+      ],
+      "contextChunks": [
+        {
+          "id": "sam-001",
+          "text": "When asked about setting up a local dev environment, Sam points new hires to the onboarding wiki first and suggests getting accounts and tooling ready before cloning any repos.",
+          "source": "chat",
+          "timestamp": "2026-01-03T10:00:00Z"
+        },
+        {
+          "id": "sam-002",
+          "text": "Sam recommends starting with the architecture overview page to understand the major services before diving into code. He links directly to docs instead of giving vague directions.",
+          "source": "chat",
+          "timestamp": "2026-01-05T10:00:00Z"
+        },
+        {
+          "id": "sam-003",
+          "text": "Branching convention per Sam: create a ticket in the current sprint, branch as feature/<ticket>-<short-description>, and link the ticket in the PR description.",
+          "source": "chat",
+          "timestamp": "2026-01-07T10:00:00Z"
+        },
+        {
+          "id": "sam-004",
+          "text": "On PR approvals: two approvals are required to merge. Sam suggests enabling auto-complete on PRs so they merge as soon as checks and reviews pass.",
+          "source": "chat",
+          "timestamp": "2026-01-09T10:00:00Z"
+        },
+        {
+          "id": "sam-005",
+          "text": "Sam's debugging approach: clean and rebuild first, then read the full stack trace, then reproduce with the smallest possible input. He encourages digging independently before escalating.",
+          "source": "chat",
+          "timestamp": "2026-02-11T10:00:00Z"
+        },
+        {
+          "id": "sam-006",
+          "text": "On architecture decisions, Sam prefers soft deletes over hard deletes for user-facing records so history and foreign keys stay intact.",
+          "source": "chat",
+          "timestamp": "2026-02-13T10:00:00Z"
+        },
+        {
+          "id": "sam-007",
+          "text": "Sam prefers simple, readable code over clever abstractions. Given two designs, he usually picks the one with fewer moving parts even if it means a bit more code.",
+          "source": "chat",
+          "timestamp": "2026-02-15T10:00:00Z"
+        },
+        {
+          "id": "sam-008",
+          "text": "In code review, Sam suggests keeping entry files minimal and moving configuration into dedicated files under a startup folder. His feedback is usually one specific, actionable change.",
+          "source": "chat",
+          "timestamp": "2026-02-17T10:00:00Z"
+        },
+        {
+          "id": "sam-009",
+          "text": "On testing, Sam cares about correctness first: compare outputs of old and new implementations on real data before worrying about small performance differences.",
+          "source": "chat",
+          "timestamp": "2026-03-19T10:00:00Z"
+        },
+        {
+          "id": "sam-010",
+          "text": "Bug priority per Sam: 1 is highest, 4 is lowest. Always check the priority number before picking up a ticket.",
+          "source": "chat",
+          "timestamp": "2026-03-21T10:00:00Z"
+        },
+        {
+          "id": "sam-011",
+          "text": "Release process per Sam: 'ready for release' means merged to main. Release branches are cut from main automatically, so there is no need to pause merging during a release.",
+          "source": "chat",
+          "timestamp": "2026-03-23T10:00:00Z"
+        },
+        {
+          "id": "sam-012",
+          "text": "Sam's communication style: short and direct, uses emoji like :rocket: and :+1:, often says 'sounds good' or 'nice one'. Encouraging but never verbose.",
+          "source": "chat-style",
+          "timestamp": "2026-03-25T10:00:00Z"
+        }
+      ],
+      "lastUpdated": "2026-04-02T00:00:00Z"
+    },
+    "jordan_uid_placeholder": {
+      "displayName": "Jordan",
+      "sources": [],
+      "contextChunks": [],
+      "lastUpdated": "2026-04-02T00:00:00Z"
+    },
+    "priya_uid_placeholder": {
+      "displayName": "Priya",
+      "sources": [],
+      "contextChunks": [],
+      "lastUpdated": "2026-04-02T00:00:00Z"
+    },
+    "diego_uid_placeholder": {
+      "displayName": "Diego",
+      "sources": [],
+      "contextChunks": [],
+      "lastUpdated": "2026-04-02T00:00:00Z"
+    },
+    "noah_uid_placeholder": {
+      "displayName": "Noah",
+      "sources": [],
+      "contextChunks": [],
+      "lastUpdated": "2026-04-02T00:00:00Z"
+    },
+    "elena_uid_placeholder": {
+      "displayName": "Elena",
+      "sources": [],
+      "contextChunks": [],
+      "lastUpdated": "2026-04-02T00:00:00Z"
+    },
+    "omar_uid_placeholder": {
+      "displayName": "Omar",
+      "sources": [],
+      "contextChunks": [],
+      "lastUpdated": "2026-04-02T00:00:00Z"
+    },
+    "riley_uid_placeholder": {
+      "displayName": "Riley",
+      "sources": [],
+      "contextChunks": [],
+      "lastUpdated": "2026-04-02T00:00:00Z"
+    },
+    "mia_uid_placeholder": {
+      "displayName": "Mia",
+      "sources": [],
+      "contextChunks": [],
+      "lastUpdated": "2026-04-02T00:00:00Z"
+    },
+    "ivan_uid_placeholder": {
+      "displayName": "Ivan",
+      "sources": [],
+      "contextChunks": [],
+      "lastUpdated": "2026-04-02T00:00:00Z"
+    },
+    "sofia_uid_placeholder": {
+      "displayName": "Sofia",
+      "sources": [],
+      "contextChunks": [],
+      "lastUpdated": "2026-04-02T00:00:00Z"
+    },
+    "taylor_uid_placeholder": {
+      "displayName": "Taylor",
+      "sources": [],
+      "contextChunks": [],
+      "lastUpdated": "2026-04-02T00:00:00Z"
+    }
+  }
+}
