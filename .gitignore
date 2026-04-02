@@ -50,6 +50,8 @@ coverage/
 
 # claude
 .claude/
+.agents/
+skills-lock.json
 
 # misc
 *.pem
