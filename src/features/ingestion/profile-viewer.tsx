@@ -33,22 +33,25 @@ export function ProfileViewer({
         onClick={onClose}
         aria-hidden="true"
       />
-      <div className="relative z-10 h-full w-full max-w-md overflow-y-auto bg-white/90 p-6 shadow-2xl backdrop-blur-md">
-        <div className="mb-6 flex items-center justify-between">
-          <h2 className="font-serif text-xl font-semibold text-gray-900">{displayName}</h2>
-          <button
-            onClick={onClose}
-            className="flex h-8 w-8 items-center justify-center rounded-full border border-orange-300 text-orange-500 transition-all duration-200 hover:bg-orange-50"
-            aria-label="Close"
-          >
-            <X className="h-4 w-4" />
-          </button>
+      <div className="relative z-10 flex h-full w-full max-w-md flex-col overflow-y-auto bg-white/60 shadow-2xl backdrop-blur-2xl">
+        <div className="h-1 w-full rounded-full bg-gradient-to-r from-orange-400 to-amber-400" />
+        <div className="flex-1 p-6">
+          <div className="mb-6 flex items-center justify-between">
+            <h2 className="font-serif text-xl font-bold text-gray-800">{displayName}</h2>
+            <button
+              onClick={onClose}
+              className="flex h-8 w-8 items-center justify-center rounded-full border border-white/40 text-gray-500 transition-all duration-200 hover:bg-white/40"
+              aria-label="Close"
+            >
+              <X className="h-4 w-4" />
+            </button>
+          </div>
+          {loading && <p className="text-sm text-gray-400">Loading…</p>}
+          {!loading && !profile && (
+            <p className="text-sm text-gray-400">No profile data found.</p>
+          )}
+          {profile && <ProfileContent profile={profile} />}
         </div>
-        {loading && <p className="text-sm text-gray-400">Loading…</p>}
-        {!loading && !profile && (
-          <p className="text-sm text-gray-400">No profile data found.</p>
-        )}
-        {profile && <ProfileContent profile={profile} />}
       </div>
     </div>
   );

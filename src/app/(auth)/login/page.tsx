@@ -37,33 +37,33 @@ export default function LoginPage(): React.JSX.Element {
           <h1 className="bg-gradient-to-r from-orange-600 to-amber-600 bg-clip-text font-serif text-5xl font-bold text-transparent">
             dev-twin
           </h1>
-          <p className="mt-2 text-sm text-gray-500">AI-powered developer digital twins</p>
+          <p className="mt-2 text-sm text-stone-500">AI-powered developer digital twins</p>
         </div>
         <div className="rounded-3xl border border-white/40 bg-white/40 p-10 shadow-[0_8px_32px_rgba(0,0,0,0.08)] backdrop-blur-2xl">
-          <form onSubmit={handleSubmit} className="space-y-4">
+          <form onSubmit={handleSubmit} className="space-y-5">
             <div>
-              <label htmlFor="email" className="mb-1 block text-sm font-medium text-gray-700">Email</label>
+              <label htmlFor="email" className="mb-1 block text-sm font-medium text-stone-700">Email</label>
               <div className="relative">
-                <Mail className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-gray-400" />
+                <Mail className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-stone-400" />
                 <input id="email" type="email" required value={email}
                   onChange={(e) => setEmail(e.target.value)}
-                  className="w-full rounded-xl border border-gray-200 bg-white/90 py-2 pl-10 pr-3 text-sm focus:border-orange-400 focus:outline-none focus:ring-2 focus:ring-orange-200"
+                  className="w-full rounded-xl border border-stone-200 bg-white/90 py-2.5 pl-10 pr-3 text-sm text-stone-800 focus:border-orange-400 focus:outline-none focus:ring-2 focus:ring-orange-200"
                 />
               </div>
             </div>
             <div>
-              <label htmlFor="password" className="mb-1 block text-sm font-medium text-gray-700">Password</label>
+              <label htmlFor="password" className="mb-1.5 block text-sm font-medium text-stone-700">Password</label>
               <div className="relative">
-                <Lock className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-gray-400" />
+                <Lock className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-stone-400" />
                 <input id="password" type="password" required value={password}
                   onChange={(e) => setPassword(e.target.value)}
-                  className="w-full rounded-xl border border-gray-200 bg-white/90 py-2 pl-10 pr-3 text-sm focus:border-orange-400 focus:outline-none focus:ring-2 focus:ring-orange-200"
+                  className="w-full rounded-xl border border-stone-200 bg-white/90 py-2.5 pl-10 pr-3 text-sm text-stone-800 focus:border-orange-400 focus:outline-none focus:ring-2 focus:ring-orange-200"
                 />
               </div>
             </div>
-            {error && <p className="text-sm text-red-600">{error}</p>}
+            {error && <p className="text-sm text-red-600" role="alert">{error}</p>}
             <button type="submit" disabled={pending}
-              className="w-full rounded-xl bg-gradient-to-r from-orange-500 to-amber-500 px-4 py-2.5 text-sm font-medium text-white shadow-md transition-all duration-200 hover:from-orange-600 hover:to-amber-600 hover:shadow-lg disabled:opacity-50"
+              className="w-full rounded-xl bg-gradient-to-r from-orange-500 to-amber-500 px-4 py-2.5 text-sm font-medium text-white shadow-md transition-all duration-150 ease-out-quart hover:from-orange-600 hover:to-amber-600 hover:shadow-lg active:scale-[0.98] disabled:pointer-events-none disabled:opacity-50"
             >
               {pending ? "Signing in…" : "Sign in"}
             </button>

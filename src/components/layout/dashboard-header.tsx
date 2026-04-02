@@ -12,8 +12,8 @@ interface Props {
 }
 
 const roleBadgeClass: Record<UserRole, string> = {
-  intern: "bg-blue-100 text-blue-700",
-  senior: "bg-orange-100 text-orange-700",
+  intern: "bg-orange-100 text-orange-700",
+  senior: "bg-purple-100 text-purple-700",
 };
 
 export function DashboardHeader({ displayName, role }: Props): React.JSX.Element {
@@ -25,22 +25,23 @@ export function DashboardHeader({ displayName, role }: Props): React.JSX.Element
   }
 
   return (
-    <header className="sticky top-0 z-40 flex items-center justify-between border-b border-white/20 bg-white/80 px-6 py-4 shadow-sm backdrop-blur-md">
-      <div className="flex items-center gap-3">
-        <div className="flex h-8 w-8 items-center justify-center rounded-full bg-orange-100">
-          <User className="h-4 w-4 text-orange-600" />
+    <header className="sticky top-3 z-40 mx-auto mt-3 flex w-fit items-center gap-4 rounded-full border border-white/30 bg-white/40 px-4 py-1.5 shadow-sm backdrop-blur-xl">
+      <div className="flex items-center gap-2">
+        <div className="flex h-6 w-6 items-center justify-center rounded-full bg-orange-100">
+          <User className="h-3 w-3 text-orange-600" />
         </div>
-        <span className="font-semibold text-gray-900">{displayName}</span>
-        <span className={`flex items-center gap-1 rounded-full px-2.5 py-0.5 text-xs font-medium ${roleBadgeClass[role]}`}>
-          <BadgeCheck className="h-3 w-3" />
+        <span className="text-xs font-medium text-stone-800">{displayName}</span>
+        <span className={`flex items-center gap-0.5 rounded-full px-1.5 py-0.5 text-[10px] font-medium ${roleBadgeClass[role]}`}>
+          <BadgeCheck className="h-2.5 w-2.5" />
           {role}
         </span>
       </div>
+      <div className="h-3.5 w-px bg-stone-300/50" />
       <button
         onClick={handleLogout}
-        className="flex items-center gap-1.5 rounded-xl border border-orange-300 px-3 py-1.5 text-sm text-orange-600 transition-all duration-200 hover:bg-orange-50"
+        className="flex items-center gap-1 rounded-md px-1.5 py-1 text-[11px] text-stone-500 transition-colors duration-150 ease-out-quart hover:text-stone-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-300"
       >
-        <LogOut className="h-3.5 w-3.5" />
+        <LogOut className="h-2.5 w-2.5" />
         Sign out
       </button>
     </header>

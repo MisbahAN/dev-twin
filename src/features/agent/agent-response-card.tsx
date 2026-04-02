@@ -8,7 +8,7 @@ interface Props {
 
 export function AgentResponseCard({ result }: Props): React.JSX.Element {
   return (
-    <div className="space-y-3 rounded-2xl border border-white/20 bg-white/70 p-5 shadow-lg backdrop-blur-md transition-all duration-200 hover:scale-[1.01]">
+    <div className="space-y-3 rounded-2xl border border-white/40 bg-white/50 p-5 shadow-[0_8px_32px_rgba(0,0,0,0.06)] backdrop-blur-xl transition-all duration-200">
       <div className="flex items-center gap-2">
         <span className="text-sm font-medium text-gray-700">Response</span>
         <ConfidenceBadge confidence={result.confidence} />

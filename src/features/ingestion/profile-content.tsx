@@ -46,7 +46,7 @@ export function ProfileContent({ profile }: Props): React.JSX.Element {
           <AlignLeft className="h-3.5 w-3.5" />Recent context
         </p>
         {profile.contextChunks.slice(0, 3).map((chunk, i) => (
-          <div key={i} className="rounded-xl border border-white/20 bg-white/70 p-3 shadow-sm backdrop-blur-sm">
+          <div key={i} className="rounded-xl border border-white/30 bg-white/40 p-3 shadow-sm">
             <p className="mb-1 text-xs text-orange-500">{chunk.source}</p>
             <p className="line-clamp-2 text-sm text-gray-700">{chunk.text}</p>
           </div>

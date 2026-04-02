@@ -43,20 +43,20 @@ export function InteractionLog({
           <button
             key={f.value}
             onClick={() => setFilter(f.value)}
-            className={`rounded-full px-3 py-1 text-xs font-medium transition-all duration-200 ${
+            className={`rounded-full px-3 py-1.5 text-xs font-medium transition-all duration-150 ease-out-quart focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-300 ${
               filter === f.value
-                ? "bg-orange-500 text-white shadow-md"
-                : "bg-gray-100 text-gray-600 hover:bg-orange-50 hover:text-orange-600"
+                ? "bg-gradient-to-r from-orange-500 to-amber-500 text-white shadow-sm"
+                : "bg-white/50 text-stone-600 hover:bg-white/70"
             }`}
           >
             {f.label}
           </button>
         ))}
       </div>
-      {loading && <p className="text-sm text-gray-400">Loading…</p>}
+      {loading && <p className="text-sm text-stone-400">Loading…</p>}
       {error && <p className="text-sm text-red-500">{error}</p>}
       {!loading && !error && filtered.length === 0 && (
-        <p className="text-sm text-gray-400">No interactions yet.</p>
+        <p className="text-sm text-stone-400">No interactions yet.</p>
       )}
       <div className="space-y-3">
         {filtered.map((i) => (
